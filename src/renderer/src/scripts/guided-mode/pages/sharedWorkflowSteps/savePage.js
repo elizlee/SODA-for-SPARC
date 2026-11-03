@@ -20,104 +20,104 @@ import api from "../../../others/api/api";
 export const savePageSharedWorkflowSteps = async (pageBeingLeftID, movingForward) => {
   const errorArray = [];
 
-  if (pageBeingLeftID === "ffm-pennsieve-login-tab") {
-    const confirmAccountButtonId = `ffm-confirm-pennsieve-account-button`;
-    const confirmOrgButtonId = `ffm-confirm-pennsieve-organization-button`;
+  // if (pageBeingLeftID === "ffm-pennsieve-login-tab") {
+  //   const confirmAccountButtonId = `ffm-confirm-pennsieve-account-button`;
+  //   const confirmOrgButtonId = `ffm-confirm-pennsieve-organization-button`;
 
-    // Check if the user has confirmed their Pennsieve account
-    const userConfirmedPennsieveAccount = isCheckboxCardChecked(confirmAccountButtonId);
-    if (!userConfirmedPennsieveAccount) {
-      if (!window.defaultBfAccount) {
-        // If the user has not logged in, throw an error
-        errorArray.push({
-          type: "notyf",
-          message: "Please sign in to Pennsieve before continuing",
-        });
-        throw errorArray;
-      } else {
-        // If the user has not confirmed their account, throw an error
-        errorArray.push({
-          type: "notyf",
-          message: "Please confirm your account before continuing",
-        });
-        throw errorArray;
-      }
-    }
-    // Check if the user has confirmed their organization
-    const userConfirmedOrganization = isCheckboxCardChecked(confirmOrgButtonId);
-    if (!userConfirmedOrganization) {
-      // If the user has not confirmed their organization, throw an error
-      errorArray.push({
-        type: "notyf",
-        message: "Please confirm your organization before continuing",
-      });
-      throw errorArray;
-    }
-    const userSelectedWorkSpace = guidedGetCurrentUserWorkSpace();
-    if (!userSelectedWorkSpace) {
-      // If the user has not selected an organization, throw an error
-      errorArray.push({
-        type: "notyf",
-        message: "Please select an organization before continuing",
-      });
-      throw errorArray;
-    } else {
-      // check if the prior workspace and user selected workspace
-      let priorWorkspace = window.sodaJSONObj?.["last-confirmed-pennsieve-workspace-details"];
+  //   // Check if the user has confirmed their Pennsieve account
+  //   const userConfirmedPennsieveAccount = isCheckboxCardChecked(confirmAccountButtonId);
+  //   if (!userConfirmedPennsieveAccount) {
+  //     if (!window.defaultBfAccount) {
+  //       // If the user has not logged in, throw an error
+  //       errorArray.push({
+  //         type: "notyf",
+  //         message: "Please sign in to Pennsieve before continuing",
+  //       });
+  //       throw errorArray;
+  //     } else {
+  //       // If the user has not confirmed their account, throw an error
+  //       errorArray.push({
+  //         type: "notyf",
+  //         message: "Please confirm your account before continuing",
+  //       });
+  //       throw errorArray;
+  //     }
+  //   }
+  //   // Check if the user has confirmed their organization
+  //   const userConfirmedOrganization = isCheckboxCardChecked(confirmOrgButtonId);
+  //   if (!userConfirmedOrganization) {
+  //     // If the user has not confirmed their organization, throw an error
+  //     errorArray.push({
+  //       type: "notyf",
+  //       message: "Please confirm your organization before continuing",
+  //     });
+  //     throw errorArray;
+  //   }
+  //   const userSelectedWorkSpace = guidedGetCurrentUserWorkSpace();
+  //   if (!userSelectedWorkSpace) {
+  //     // If the user has not selected an organization, throw an error
+  //     errorArray.push({
+  //       type: "notyf",
+  //       message: "Please select an organization before continuing",
+  //     });
+  //     throw errorArray;
+  //   } else {
+  //     // check if the prior workspace and user selected workspace
+  //     let priorWorkspace = window.sodaJSONObj?.["last-confirmed-pennsieve-workspace-details"];
 
-      // TODO: Only show if upload has already started
-      if (priorWorkspace && priorWorkspace !== userSelectedWorkSpace && movingForward) {
-        let result = await swalConfirmAction(
-          "info",
-          "Workspace Will be Changed and Any Upload Progress Lost",
-          `<div style="text-align: left;"> 
-            If you have already started an upload and leave this page without switching your workspace back to the ${priorWorkspace} workspace, the following will happen:
-            <ol style="margin-top: .5rem;">
-              <li>You will lose all progress made in the upload in the ${priorWorkspace} workspace.</li>
-              <li>You will make a new dataset in the ${userSelectedWorkSpace} workspace.</li>
-            </ol>
-          </div>`,
-          "Continue",
-          "Cancel"
-        );
+  //     // TODO: Only show if upload has already started
+  //     if (priorWorkspace && priorWorkspace !== userSelectedWorkSpace && movingForward) {
+  //       let result = await swalConfirmAction(
+  //         "info",
+  //         "Workspace Will be Changed and Any Upload Progress Lost",
+  //         `<div style="text-align: left;"> 
+  //           If you have already started an upload and leave this page without switching your workspace back to the ${priorWorkspace} workspace, the following will happen:
+  //           <ol style="margin-top: .5rem;">
+  //             <li>You will lose all progress made in the upload in the ${priorWorkspace} workspace.</li>
+  //             <li>You will make a new dataset in the ${userSelectedWorkSpace} workspace.</li>
+  //           </ol>
+  //         </div>`,
+  //         "Continue",
+  //         "Cancel"
+  //       );
 
-        if (!result) {
-          errorArray.push({
-            type: "notyf",
-            message: "Please select your prior workspace.",
-          });
-          throw errorArray;
-        }
+  //       if (!result) {
+  //         errorArray.push({
+  //           type: "notyf",
+  //           message: "Please select your prior workspace.",
+  //         });
+  //         throw errorArray;
+  //       }
 
-        // reset upload progress in json file here
-        if (window.sodaJSONObj && "upload-progress" in window.sodaJSONObj) {
-          delete window.sodaJSONObj["upload-progress"];
-        }
-      }
+  //       // reset upload progress in json file here
+  //       if (window.sodaJSONObj && "upload-progress" in window.sodaJSONObj) {
+  //         delete window.sodaJSONObj["upload-progress"];
+  //       }
+  //     }
 
-      window.sodaJSONObj["digital-metadata"]["dataset-workspace"] = userSelectedWorkSpace;
-    }
-    if (userSelectedWorkSpace === "Welcome") {
-      errorArray.push({
-        type: "notyf",
-        message: "Please change to a workspace other than 'Welcome' before continuing",
-      });
-      throw errorArray;
-    }
+  //     window.sodaJSONObj["digital-metadata"]["dataset-workspace"] = userSelectedWorkSpace;
+  //   }
+  //   if (userSelectedWorkSpace === "Welcome") {
+  //     errorArray.push({
+  //       type: "notyf",
+  //       message: "Please change to a workspace other than 'Welcome' before continuing",
+  //     });
+  //     throw errorArray;
+  //   }
 
-    const pennsieveAgentChecksPassed = await window.getPennsieveAgentStatus();
-    if (!pennsieveAgentChecksPassed) {
-      const agentCheckElementId = `ffm-mode-post-log-in-pennsieve-agent-check`;
-      window.unHideAndSmoothScrollToElement(agentCheckElementId);
-      errorArray.push({
-        type: "notyf",
-        message: "The Pennsieve Agent must be installed and running to continue.",
-      });
-      throw errorArray;
-    }
-    window.sodaJSONObj["last-confirmed-ps-account-details"] = window.defaultBfAccount;
-    window.sodaJSONObj["last-confirmed-pennsieve-workspace-details"] = userSelectedWorkSpace;
-  }
+  //   const pennsieveAgentChecksPassed = await window.getPennsieveAgentStatus();
+  //   if (!pennsieveAgentChecksPassed) {
+  //     const agentCheckElementId = `ffm-mode-post-log-in-pennsieve-agent-check`;
+  //     window.unHideAndSmoothScrollToElement(agentCheckElementId);
+  //     errorArray.push({
+  //       type: "notyf",
+  //       message: "The Pennsieve Agent must be installed and running to continue.",
+  //     });
+  //     throw errorArray;
+  //   }
+  //   window.sodaJSONObj["last-confirmed-ps-account-details"] = window.defaultBfAccount;
+  //   window.sodaJSONObj["last-confirmed-pennsieve-workspace-details"] = userSelectedWorkSpace;
+  // }
 
   if (
     pageBeingLeftID === "guided-pennsieve-generate-target-tab" ||

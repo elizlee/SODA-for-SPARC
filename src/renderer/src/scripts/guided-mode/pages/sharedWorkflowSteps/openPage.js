@@ -24,67 +24,67 @@ export const openPageSharedWorkflowSteps = async (targetPageID) => {
     guidedResetSkippedPages("ffm");
     guidedRenderProgressCards("ffm");
   }
-  if (targetPageID === "gm-pennsieve-login-tab" || targetPageID === "ffm-pennsieve-login-tab") {
-    let prefix = targetPageID === "gm-pennsieve-login-tab" ? "gm" : "ffm";
-    const agentCheckElementId = `${prefix}-section-pennsieve-agent-check`;
-    const confirmAccountButtonId = `${prefix}-confirm-pennsieve-account-button`;
-    const confirmOrgButtonId = `${prefix}-confirm-pennsieve-organization-button`;
-    const psAccountTextId = `${prefix}-pennsieve-intro-ps-account`;
+  // if (targetPageID === "gm-pennsieve-login-tab" || targetPageID === "ffm-pennsieve-login-tab") {
+  //   let prefix = targetPageID === "gm-pennsieve-login-tab" ? "gm" : "ffm";
+  //   const agentCheckElementId = `${prefix}-section-pennsieve-agent-check`;
+  //   const confirmAccountButtonId = `${prefix}-confirm-pennsieve-account-button`;
+  //   const confirmOrgButtonId = `${prefix}-confirm-pennsieve-organization-button`;
+  //   const psAccountTextId = `${prefix}-pennsieve-intro-ps-account`;
 
-    // Hide the Pennsieve agent check section initially (it gets shown after confirming organization)
-    document.getElementById(agentCheckElementId).classList.add("hidden");
+  //   // Hide the Pennsieve agent check section initially (it gets shown after confirming organization)
+  //   document.getElementById(agentCheckElementId).classList.add("hidden");
 
-    const elementsToShowWhenLoggedInToPennsieve = document.querySelectorAll(".show-when-logged-in");
-    const elementsToShowWhenNotLoggedInToPennsieve =
-      document.querySelectorAll(".show-when-logged-out");
+  //   const elementsToShowWhenLoggedInToPennsieve = document.querySelectorAll(".show-when-logged-in");
+  //   const elementsToShowWhenNotLoggedInToPennsieve =
+  //     document.querySelectorAll(".show-when-logged-out");
 
-    if (!window.defaultBfAccount) {
-      elementsToShowWhenLoggedInToPennsieve.forEach((element) => {
-        element.classList.add("hidden");
-      });
-      elementsToShowWhenNotLoggedInToPennsieve.forEach((element) => {
-        element.classList.remove("hidden");
-      });
-    } else {
-      elementsToShowWhenLoggedInToPennsieve.forEach((element) => {
-        element.classList.remove("hidden");
-      });
-      elementsToShowWhenNotLoggedInToPennsieve.forEach((element) => {
-        element.classList.add("hidden");
-      });
+  //   if (!window.defaultBfAccount) {
+  //     elementsToShowWhenLoggedInToPennsieve.forEach((element) => {
+  //       element.classList.add("hidden");
+  //     });
+  //     elementsToShowWhenNotLoggedInToPennsieve.forEach((element) => {
+  //       element.classList.remove("hidden");
+  //     });
+  //   } else {
+  //     elementsToShowWhenLoggedInToPennsieve.forEach((element) => {
+  //       element.classList.remove("hidden");
+  //     });
+  //     elementsToShowWhenNotLoggedInToPennsieve.forEach((element) => {
+  //       element.classList.add("hidden");
+  //     });
 
-      // Auto select the confirm account checkbox if the user has already logged in to Pennsieve
-      // and hasn't changed their account
-      const lastConfirmedAccount = window.sodaJSONObj?.["last-confirmed-ps-account-details"];
-      if (window.defaultBfAccount === lastConfirmedAccount) {
-        document.getElementById(confirmAccountButtonId).click();
-        // If the account is the same as last time, also auto-confirm the organization (if it didn't change)
-        try {
-          if (window.sodaJSONObj["last-confirmed-pennsieve-workspace-details"]) {
-            if (
-              window.sodaJSONObj["last-confirmed-pennsieve-workspace-details"] ===
-              guidedGetCurrentUserWorkSpace()
-            ) {
-              document.getElementById(confirmOrgButtonId).click();
-            }
-          }
-        } catch (error) {
-          window.log?.error?.(`Error auto-confirming organization: ${JSON.stringify(error)}`);
-        }
-      }
+  //     // Auto select the confirm account checkbox if the user has already logged in to Pennsieve
+  //     // and hasn't changed their account
+  //     const lastConfirmedAccount = window.sodaJSONObj?.["last-confirmed-ps-account-details"];
+  //     if (window.defaultBfAccount === lastConfirmedAccount) {
+  //       document.getElementById(confirmAccountButtonId).click();
+  //       // If the account is the same as last time, also auto-confirm the organization (if it didn't change)
+  //       try {
+  //         if (window.sodaJSONObj["last-confirmed-pennsieve-workspace-details"]) {
+  //           if (
+  //             window.sodaJSONObj["last-confirmed-pennsieve-workspace-details"] ===
+  //             guidedGetCurrentUserWorkSpace()
+  //           ) {
+  //             document.getElementById(confirmOrgButtonId).click();
+  //           }
+  //         }
+  //       } catch (error) {
+  //         window.log?.error?.(`Error auto-confirming organization: ${JSON.stringify(error)}`);
+  //       }
+  //     }
 
-      const pennsieveIntroText = document.getElementById(psAccountTextId);
-      // fetch the user's email and set that as the account field's value
-      try {
-        const userInformation = await api.getUserInformation();
-        const userEmail = userInformation.email;
-        pennsieveIntroText.innerHTML = userEmail;
-      } catch (err) {
-        window.log?.error?.(`Error fetching user email: ${JSON.stringify(err)}`);
-        pennsieveIntroText.innerHTML = "";
-      }
-    }
-  }
+  //     const pennsieveIntroText = document.getElementById(psAccountTextId);
+  //     // fetch the user's email and set that as the account field's value
+  //     try {
+  //       const userInformation = await api.getUserInformation();
+  //       const userEmail = userInformation.email;
+  //       pennsieveIntroText.innerHTML = userEmail;
+  //     } catch (err) {
+  //       window.log?.error?.(`Error fetching user email: ${JSON.stringify(err)}`);
+  //       pennsieveIntroText.innerHTML = "";
+  //     }
+  //   }
+  // }
   if (
     targetPageID === "guided-pennsieve-generate-target-tab" ||
     targetPageID === "ffm-pennsieve-generate-target-tab"

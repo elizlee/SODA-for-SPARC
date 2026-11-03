@@ -12,13 +12,13 @@ const heroCardData = [
       "Use this option to organize your dataset step by step according to the SPARC Dataset Structure.",
     onClick: () => window.openCurationMode("guided"),
   },
-  {
-    id: "button-homepage-freeform-mode",
-    icon: <IconUpload size={32} color="black" />,
-    title: "Upload a SDS Compliant Dataset",
-    description: "Use this option to submit your dataset for publication on the SPARC portal.",
-    onClick: () => window.openCurationMode("freeform"),
-  },
+  // {
+  //   id: "button-homepage-freeform-mode",
+  //   icon: <IconUpload size={32} color="black" />,
+  //   title: "Upload a SDS Compliant Dataset",
+  //   description: "Use this option to submit your dataset for publication on the SPARC portal.",
+  //   onClick: () => window.openCurationMode("freeform"),
+  // },
   {
     id: "guided-button-start-new-curation",
     icon: <IconCirclePlus size={32} color="black" />,

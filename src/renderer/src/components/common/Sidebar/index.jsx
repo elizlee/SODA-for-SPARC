@@ -22,7 +22,7 @@ import LinksGroup from "./LinksGroup.jsx";
 const links = [
   {
     id: "guided_mode_view",
-    label: "Curate and Share",
+    label: "Curate Dataset",
     section: "guided_mode",
     icon: <IconScreenShare size={20} color="black" />,
   },
