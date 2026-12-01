@@ -1,7 +1,7 @@
 {
   "name": "soda-for-tara",
   "productName": "SODA for TARA",
-  "version": "19.0.0",
+  "version": "0.1.0",
   "description": "Keep Calm and Curate",
   "main": "./out/main/index.js",
   "author": "SODA Team",
@@ -22,7 +22,7 @@
     "build:mac": "npm run build && electron-builder --mac --config",
     "build:linux": "npm run build && electron-builder --linux --config",
     "python-folder-build-unix": "python -m PyInstaller --onedir --clean ./src/pyflask/app.py --additional-hooks-dir=./hooks --runtime-hook=./hooks/rthook-ssl.py --collect-all numpy --hidden-import=ssl --hidden-import=_ssl --distpath ./pyflaskdist",
-    "python-folder-build-win": "python -m PyInstaller --onedir --add-data ./src/pyflask/libcrypto-1_1-x64.dll;. --add-data ./src/pyflask/libssl-1_1-x64.dll;. --additional-hooks-dir=./hooks --collect-all numpy --clean ./src/pyflask/app.py --distpath ./pyflaskdist",
+    "python-folder-build-win": "python -m PyInstaller --onedir --add-data ./src/pyflask/libcrypto-1_1-x64.dll:. --add-data ./src/pyflask/libssl-1_1-x64.dll:. --additional-hooks-dir=./hooks --collect-all numpy --clean ./src/pyflask/app.py --distpath ./pyflaskdist",
     "gunicorn-folder-build-unix": "python -m PyInstaller --onefile --clean ./src/uploadServer/uploadApp.py",
     "gunicorn-folder-build-win": "python -m PyInstaller --onefile --clean ./src/uploadServer/uploadApp.py",
     "deploy-win": "npm run python-folder-build-win && npm run gunicorn-folder-build-win && npm run build && electron-builder --win --config --publish always",

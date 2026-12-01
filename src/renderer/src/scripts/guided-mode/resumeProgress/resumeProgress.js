@@ -209,9 +209,9 @@ const patchPreviousGuidedModeVersions = async () => {
     window.sodaJSONObj["button-config"] = {};
   }
 
-  // Set dataset-structuring-method to entity-association for datasets from versions before 19.0.0
+  // Set dataset-structuring-method to entity-association for datasets from versions before 0.1.0
   const lastVersionOfSodaUsed = window.sodaJSONObj["last-version-of-soda-used"];
-  if (lastVersionOfSodaUsed && lastVersionOfSodaUsed < "19.0.0") {
+  if (lastVersionOfSodaUsed && lastVersionOfSodaUsed < "0.1.0") {
     window.sodaJSONObj["button-config"]["dataset-structuring-method"] = "entity-association";
   }
 

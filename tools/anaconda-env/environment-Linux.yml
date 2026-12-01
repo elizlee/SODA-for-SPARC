@@ -1,6 +1,5 @@
 name:  env-electron-python
 channels:
-  - defaults
   - conda-forge
 dependencies:
 - python = 3.9.7
@@ -36,4 +35,5 @@ dependencies:
   # The GitHub Actions build workflow automatically uncomments the extra-index-url line
   # for beta versions to install pysodafair from TestPyPI instead of PyPI.
   # - --extra-index-url https://test.pypi.org/simple/
-  - pysodafair
+  # - pysodafair
+  - git+https://github.com/elizlee/pysodafair@generate-acupoint-stimulation-metadata

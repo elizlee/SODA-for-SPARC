@@ -1,7 +1,6 @@
 name: env-electron-python
 channels:
   - conda-forge
-  - defaults
 dependencies:
   - bzip2=1.0.8
   - ca-certificates=2023.08.22
@@ -77,10 +76,10 @@ dependencies:
     - zope-event==5.0
     - zope-interface==6.1
     - backports.tarfile
-    - pysodafair
+    - git+https://github.com/elizlee/pysodafair@generate-acupoint-stimulation-metadata
 
     # NOTE: Keep pysodafair and the --extra-index-url line at the bottom of this file.
     # The GitHub Actions build workflow automatically uncomments the extra-index-url line
     # for beta versions to install pysodafair from TestPyPI instead of PyPI.
-    - --extra-index-url https://test.pypi.org/simple/
+    # - --extra-index-url https://test.pypi.org/simple/
 
