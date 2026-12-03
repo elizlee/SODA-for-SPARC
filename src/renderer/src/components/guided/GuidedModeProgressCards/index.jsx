@@ -75,10 +75,11 @@ const generateProgressResumptionButton = (
     color = "primary";
   }
 
-  if (lastVersionOfSodaUsed < "16.0.0") {
-    buttonText = "Continue using a previous version of SODA";
-    color = "gray";
-  }
+  // Alter the button depending on the last version used
+  // if (lastVersionOfSodaUsed < "16.0.0") {
+  //   buttonText = "Continue using a previous version of SODA";
+  //   color = "gray";
+  // }
 
   return (
     <Button

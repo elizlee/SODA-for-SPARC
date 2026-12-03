@@ -47,15 +47,15 @@ export const startBackgroundServices = async () => {
     await connectToServer();
     await ensureUsernameExists();
 
-    try {
-      initializePennsieveAccountList();
-    } catch (error) {
-      window?.log?.error?.(
-        `Error retrieving ps accounts: ${
-          error instanceof Error ? error.message : JSON.stringify(error)
-        }`
-      );
-    }
+    // try {
+    //   initializePennsieveAccountList();
+    // } catch (error) {
+    //   window?.log?.error?.(
+    //     `Error retrieving ps accounts: ${
+    //       error instanceof Error ? error.message : JSON.stringify(error)
+    //     }`
+    //   );
+    // }
 
     window.notyf.open({
       duration: "2000",

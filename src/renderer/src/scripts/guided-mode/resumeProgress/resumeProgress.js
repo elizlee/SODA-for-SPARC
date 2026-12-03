@@ -59,33 +59,21 @@ window.guidedResumeProgress = async (progressFileName) => {
 
   try {
     const datasetResumeJsonObj = await getProgressFileData(progressFileName);
-    // Datasets successfully uploaded will have the "dataset-successfully-uploaded-to-pennsieve" key
-    const datasetHasAlreadyBeenSuccessfullyUploaded =
-      datasetResumeJsonObj["dataset-successfully-uploaded-to-pennsieve"];
 
     const lastVersionOfSodaUsed = datasetResumeJsonObj["last-version-of-soda-used"];
-    if (lastVersionOfSodaUsed < "16.0.0") {
-      await swalShowInfo(
-        "This dataset requires an older version of SODA to resume.",
-        `This progress file was created before SODA adopted the SDS3 workflow.<br><br>
-        To continue working on this dataset, download the final version of SODA that supports SDS2:<br><br>
-        <a href="https://github.com/fairdataihub/SODA-for-SPARC/releases/tag/v15.4.0" target="_blank" rel="noopener noreferrer">
-          Download SODA v15.4.0 (SDS2 support)
-        </a>`
-      );
-      return;
-    }
-    // If the dataset had been previously successfully uploaded, check to make sure it exists on Pennsieve still.
-    if (datasetHasAlreadyBeenSuccessfullyUploaded) {
-      const previouslyUploadedDatasetId =
-        datasetResumeJsonObj["digital-metadata"]["pennsieve-dataset-id"];
-      const datasetToResumeExistsOnPennsieve = await checkIfDatasetExistsOnPennsieve(
-        previouslyUploadedDatasetId
-      );
-      if (!datasetToResumeExistsOnPennsieve) {
-        throw new Error(`This dataset no longer exists on Pennsieve`);
-      }
-    }
+    // SODA-for-TARA has been using the SDS3 workflow. If any new version checks
+    // are needed, put them here.
+    // if (lastVersionOfSodaUsed < "16.0.0") {
+    //   await swalShowInfo(
+    //     "This dataset requires an older version of SODA to resume.",
+    //     `This progress file was created before SODA adopted the SDS3 workflow.<br><br>
+    //     To continue working on this dataset, download the final version of SODA that supports SDS2:<br><br>
+    //     <a href="https://github.com/fairdataihub/SODA-for-SPARC/releases/tag/v15.4.0" target="_blank" rel="noopener noreferrer">
+    //       Download SODA v15.4.0 (SDS2 support)
+    //     </a>`
+    //   );
+    //   return;
+    // }
 
     window.sodaJSONObj = datasetResumeJsonObj;
 
