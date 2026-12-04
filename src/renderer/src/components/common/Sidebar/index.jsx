@@ -77,6 +77,7 @@ const Sidebar = ({ id }) => {
         {id === "main-sidebar" && (
           <Stack align="center" mb="xl" gap="xs">
             <Image src="./img/logo-new-prim-7.png" alt="Logo" w={90} />
+            <Image src="./img/tara-logo-icon.png" alt="TARA logo" w={90} />
             <Text fw={800} size="xl" c="var(--mantine-color-primary-7)">
               SODA for TARA
             </Text>
