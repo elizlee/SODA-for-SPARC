@@ -10,7 +10,7 @@ module.exports = async function (params) {
   }
 
   // Same appId in electron-builder.
-  let appId = "com.fairdataihub.sodaforsparc";
+  let appId = "com.tara.sodafortara";
 
   let appPath = path.join(params.appOutDir, `${params.packager.appInfo.productFilename}.app`);
   if (!fs.existsSync(appPath)) {

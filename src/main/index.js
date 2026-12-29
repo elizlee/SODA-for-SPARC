@@ -2,7 +2,6 @@ import { app, shell, BrowserWindow, ipcMain, dialog } from "electron";
 import os from "os";
 import { join } from "path";
 import { electronApp, optimizer, is } from "@electron-toolkit/utils";
-import { autoUpdater } from "electron-updater";
 import { trackEvent, trackKombuchaEvent } from "./analytics";
 import icon from "../../resources/soda_icon.png?asset";
 import axios from "axios";
@@ -30,10 +29,8 @@ const sodaVersion = app.getVersion();
 // If the version includes "beta", the app will not check for updates
 const buildIsBeta = sodaVersion.includes("beta");
 if (buildIsBeta) {
-  log.info("This is a beta build. Updates will not be checked.");
+  log.info("This is a beta build.");
 }
-autoUpdater.channel = buildIsBeta ? "beta" : "latest";
-autoUpdater.logger = log;
 
 // setup event tracking
 global.trackEvent = trackEvent;
@@ -198,8 +195,6 @@ ipcMain.handle("spreadsheet", (event, spreadsheet) => {
 ipcMain.on("restart_app", async () => {
   user_restart_confirmed = true;
   nodeStorage.setItem("announcements", true);
-  log.info("quitAndInstall");
-  autoUpdater.quitAndInstall();
 });
 
 ipcMain.on("resize-window", (event, dir) => {
@@ -279,20 +274,6 @@ function makeSingleInstance() {
   }
 }
 
-// Auto updater events -- MAIN Window may not be defined?
-autoUpdater.on("update-available", () => {
-  log.info("update_available");
-  mainWindow.webContents.send("update_available");
-});
-autoUpdater.on("update-downloaded", () => {
-  log.info("update_downloaded");
-  // set the launch announcements and auto update flags to true here to handle the case where a user closes the application once the update is downloaded
-  // via some means other than the notyf popup
-  nodeStorage.setItem("launch_announcements", true);
-  nodeStorage.setItem("auto_update_launch", true);
-  mainWindow.webContents.send("update_downloaded");
-});
-
 // setup main processes for the app ( starting spsash screen, starting the server, what to do on all windows closed, etc )
 const initialize = () => {
   sendUserAnalytics();
@@ -356,11 +337,6 @@ const initialize = () => {
         }
 
         // start_pre_flight_checks();
-        if (!buildIsBeta) {
-          log.info("Checking for updates in initialize");
-          autoUpdater.checkForUpdatesAndNotify();
-        }
-        updatechecked = true;
       }, 6000);
     });
 

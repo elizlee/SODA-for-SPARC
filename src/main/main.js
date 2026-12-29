@@ -9,7 +9,6 @@ const contextMenu = require("electron-context-menu");
 const log = require("electron-log");
 require("v8-compile-cache");
 const { ipcMain } = require("electron");
-const { autoUpdater } = require("electron-updater");
 const { JSONStorage } = require("node-localstorage");
 const { trackEvent, trackKombuchaEvent } = require("./scripts/others/analytics/analytics");
 const { fstat } = require("fs");
@@ -24,13 +23,11 @@ const sodaVersion = app.getVersion();
 // If the version includes "beta", the app will not check for updates
 const buildIsBeta = sodaVersion.includes("beta");
 if (buildIsBeta) {
-  log.info("This is a beta build. Updates will not be checked.");
+  log.info("This is a beta build.");
 }
-autoUpdater.channel = buildIsBeta ? "beta" : "latest";
 
 log.transports.console.level = false;
 log.transports.file.level = "debug";
-autoUpdater.logger = log;
 global.trackEvent = trackEvent;
 global.trackKombuchaEvent = trackKombuchaEvent;
 const nodeStorage = new JSONStorage(app.getPath("userData"));
@@ -236,7 +233,6 @@ const sendUserAnalytics = () => {
  *************************************************************/
 let mainWindow = null;
 let user_restart_confirmed = false;
-let updatechecked = false;
 let window_reloaded = false;
 function initialize() {
   sendUserAnalytics();
@@ -249,9 +245,9 @@ function initialize() {
       shell.openExternal(url);
     });
     mainWindow.webContents.once("dom-ready", () => {
-      if (updatechecked == false && !buildIsBeta) {
-        autoUpdater.checkForUpdatesAndNotify();
-      }
+      // if (updatechecked == false && !buildIsBeta) {
+      //   autoUpdater.checkForUpdatesAndNotify();
+      // }
     });
     mainWindow.on("close", async (e) => {
       if (!user_restart_confirmed) {
@@ -338,10 +334,6 @@ function initialize() {
         }
 
         start_pre_flight_checks();
-        if (!buildIsBeta) {
-          autoUpdater.checkForUpdatesAndNotify();
-        }
-        updatechecked = true;
       }, 6000);
     });
     mainWindow.on("show", () => {
@@ -445,23 +437,9 @@ ipcMain.on("track-kombucha", (event, category, action, label, eventStatus, event
 ipcMain.on("app_version", (event) => {
   event.sender.send("app_version", { version: sodaVersion });
 });
-autoUpdater.on("update-available", () => {
-  log.info("update_available");
-  mainWindow.webContents.send("update_available");
-});
-autoUpdater.on("update-downloaded", () => {
-  log.info("update_downloaded");
-  // set the launch announcements and auto update flags to true here to handle the case where a user closes the application once the update is downloaded
-  // via some means other than the notyf popup
-  nodeStorage.setItem("launch_announcements", true);
-  nodeStorage.setItem("auto_update_launch", true);
-  mainWindow.webContents.send("update_downloaded");
-});
 ipcMain.on("restart_app", async () => {
   user_restart_confirmed = true;
   nodeStorage.setItem("announcements", true);
-  log.info("quitAndInstall");
-  autoUpdater.quitAndInstall();
 });
 
 // passing in the spreadsheet data to pass to a modal
